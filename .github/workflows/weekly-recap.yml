@@ -29,7 +29,7 @@ jobs:
         run: python scraper/generate_weekly_recap.py
 
       - name: Commit recap articles
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'content: add weekly fuel price recap'
           file_pattern: 'output/src/content/articles/**/*.md'

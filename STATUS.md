@@ -142,7 +142,7 @@ Petrol tabs: single Viada series only (ADUS and DUS share same petrol price).
 ---
 
 ## Known Issues / Tech Debt
-- 2026-11-04 to 2026-11-12: every data run failed in `generate_recommendation.py` (Gemini call raised, exit 1), so no prices were committed and Telegram and email were skipped. Fixed 2026-11-12: the script now exits 0 and prints the error as a run warning. Root cause still unknown (job logs need a GitHub login); read the warning on the next run.
+- 2026-11-04 to 2026-11-12: every data run failed in `generate_recommendation.py` (Gemini call raised, exit 1), so no prices were committed and Telegram and email were skipped. Fixed 2026-11-12: the script now exits 0 and prints the error as a run warning. Root cause (run warning, 2026-11-12): Gemini API `402 RESOURCE_EXHAUSTED`, prepayment credits depleted. Prices, Telegram and email run again; the AI recommendation stays on the last one until credits are topped up in AI Studio or the key moves to a free tier project.
 - `gemini-2.5-flash` is deprecated: from 2026-12-01 API calls route to `gemini-3.5-flash-lite`. Used in `generate_recommendation.py` and `scrape_news.py`.
 - Cron is set for winter (EET). Switch back to `0 2,8,14` when Latvia moves to EEST (late March).
 - Cloudflare email obfuscation adds ~1 KB `email-decode.min.js` (3 mailto links in Footer/Contact/About — low impact, Cloudflare-side)
