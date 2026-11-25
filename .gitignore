@@ -18,5 +18,9 @@ output/dist/
 .DS_Store
 *.swp
 
-# Claude Code local config and agents
-.claude/
+# Claude Code local config (agent definitions are tracked)
+.claude/*
+!.claude/agents/
+
+# Factory run report (never committed)
+RUN_REPORT.json
