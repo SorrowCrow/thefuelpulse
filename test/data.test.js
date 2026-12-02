@@ -33,6 +33,16 @@ test('prices.json has numeric averages, currency and timestamp', () => {
     `prices.json: last_updated is not a parseable date (got ${JSON.stringify(p.last_updated)})`);
 });
 
+test('oil-price.json has the documented shape', () => {
+  const o = load('oil-price.json');
+  assert.ok(isObj(o), 'oil-price.json: root is not an object');
+  assert.ok(Array.isArray(o.points), 'oil-price.json: points is not an array');
+  for (const p of o.points) {
+    assert.ok(typeof p.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.date), 'oil-price.json: bad date');
+    assert.ok(isNum(p.close) && p.close > 0, 'oil-price.json: bad close');
+  }
+});
+
 test('price-history.json is a non-empty history array', () => {
   const h = load('price-history.json');
   assert.ok(isObj(h), 'price-history.json: root is not an object');
