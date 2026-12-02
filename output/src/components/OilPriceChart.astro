@@ -1,0 +1,110 @@
+---
+import oilData from '@/data/oil-price.json';
+import { formatShortDate } from '@/utils/dateHelpers';
+import { t } from '@/i18n/utils';
+import type { Language } from '@/types';
+import { CHART_COLORS } from '@/utils/chartColors';
+import { getSharedTooltipConfig, getSharedScaleConfig } from '@/utils/chartHelpers';
+
+const _tooltipJson = JSON.stringify(getSharedTooltipConfig());
+const _scales = getSharedScaleConfig('rgba(255,255,255,0.05)');
+const _scaleXJson = JSON.stringify(_scales.x);
+const _scaleYBaseJson = JSON.stringify(_scales.y);
+
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+
+const points = (oilData.points ?? []) as { date: string; close: number }[];
+const hasData = points.length > 1;
+const labelsJson = JSON.stringify(points.map(p => formatShortDate(p.date, lang)));
+const valuesJson = JSON.stringify(points.map(p => p.close));
+const currency = oilData.currency ?? 'USD';
+const last = hasData ? points[points.length - 1].close : null;
+const first = hasData ? points[0].close : null;
+const change = last != null && first != null && first !== 0 ? ((last - first) / first) * 100 : null;
+const seriesLabel = t(lang, 'oil.chart.series');
+---
+
+<div class="card bg-base-100 border border-base-300 shadow-xl p-4 md:p-6 mb-8" data-reveal data-reveal-delay="75ms">
+  <div class="card-body p-0">
+    <div class="flex justify-between items-baseline mb-1">
+      <h2 class="card-title text-2xl md:text-3xl">{t(lang, 'oil.chart.title')}</h2>
+      {hasData && last != null && (
+        <span class="tabular font-medium text-sm">{last.toFixed(2)} {currency}</span>
+      )}
+    </div>
+    <p class="text-xs text-base-content/50 mb-4">
+      {t(lang, 'oil.chart.subtitle')}
+      {change != null && (
+        <span class:list={['ml-2 tabular', change < 0 ? 'text-success' : 'text-error']}>
+          {change >= 0 ? '+' : ''}{change.toFixed(1)}%
+        </span>
+      )}
+    </p>
+
+    {hasData ? (
+      <div class="h-64 md:h-80">
+        <canvas id="oilPriceChart"></canvas>
+      </div>
+    ) : (
+      <p class="text-sm text-base-content/50">{t(lang, 'oil.chart.empty')}</p>
+    )}
+  </div>
+</div>
+
+{hasData && (
+  <script
+    is:inline
+    define:vars={{ labelsJson, valuesJson, seriesLabel, currency, tooltipJson: _tooltipJson, scaleXJson: _scaleXJson, scaleYJson: _scaleYBaseJson, lineColor: CHART_COLORS.diesel.border }}
+  >
+    // Chart.js is loaded with defer, so wait for DOMContentLoaded.
+    document.addEventListener('DOMContentLoaded', function () {
+      const el = document.getElementById('oilPriceChart');
+      if (!el || typeof Chart === 'undefined') return;
+      const yScale = JSON.parse(scaleYJson);
+      new Chart(el.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: JSON.parse(labelsJson),
+          datasets: [{
+            label: seriesLabel,
+            data: JSON.parse(valuesJson),
+            borderColor: lineColor,
+            borderWidth: 2,
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            tension: 0.35,
+            fill: false,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...JSON.parse(tooltipJson),
+              callbacks: {
+                label: function (ctx) {
+                  return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' ' + currency;
+                },
+              },
+            },
+          },
+          scales: {
+            x: JSON.parse(scaleXJson),
+            y: {
+              ...yScale,
+              ticks: {
+                ...yScale.ticks,
+                callback: function (value) { return value.toFixed(0); },
+              },
+            },
+          },
+        },
+      });
+    });
+  </script>
+)}

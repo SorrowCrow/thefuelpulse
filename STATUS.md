@@ -156,3 +156,7 @@ Petrol tabs: single Viada series only (ADUS and DUS share same petrol price).
 - Perf: Google Fonts non-blocking (print-media swap + preload)
 - Perf: chart.js now `defer` + head preload hint
 - Perf: chart.js pinned to `@4` (7d CDN cache — pin exact version for 1-yr cache)
+
+## Built by the factory
+
+- 2026-12-02 #1234 Show oil stock price next to pump price chart (cot/thefuelpulse/1234-show-oil-stock-price-next-to-pump-price-a2, tip fed6699e)

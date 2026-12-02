@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PriceChart from '@/components/PriceChart.astro';
+import OilPriceChart from '@/components/OilPriceChart.astro';
 import StationPrices from '@/components/StationPrices.astro';
 import NewsFeed from '@/components/NewsFeed.astro';
 import FuelSavingsCalculator from '@/components/FuelSavingsCalculator.astro';
@@ -262,6 +263,7 @@ const faqJsonLd = {
       <StationPrices lang={lang} />
       <FuelSavingsCalculator lang={lang} />
       <PriceChart lang={lang} />
+      <OilPriceChart lang={lang} />
       <!-- CTA to in-depth page -->
       <div class="card bg-base-200 border border-base-300 p-4 mb-8 flex flex-row items-center justify-between gap-4" data-reveal>
         <span class="text-sm text-base-content/70">{t(lang, 'indepth.cta.text')}</span>
