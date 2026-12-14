@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-13T16:52:57.771417+00:00",
+  "scraped_at": "2026-12-14T18:13:44.876520+00:00",
   "stations": [
     {
       "brand": "Vir\u0161i",
@@ -71,37 +71,8 @@
     {
       "brand": "Kool",
       "key": "kool",
-      "fuel_entries": [
-        {
-          "fuel_type": "petrol_95",
-          "fuel_name": "Kool 95",
-          "category": "standard",
-          "price": 1.647,
-          "currency": "EUR"
-        },
-        {
-          "fuel_type": "petrol_98",
-          "fuel_name": "Kool 98",
-          "category": "standard",
-          "price": 1.717,
-          "currency": "EUR"
-        },
-        {
-          "fuel_type": "diesel",
-          "fuel_name": "Kool Diesel",
-          "category": "standard",
-          "price": 1.8577,
-          "currency": "EUR"
-        },
-        {
-          "fuel_type": "premium_diesel",
-          "fuel_name": "Kool Premium DD",
-          "category": "premium",
-          "price": 1.907,
-          "currency": "EUR"
-        }
-      ],
-      "error": null
+      "fuel_entries": [],
+      "error": "HTTPSConnectionPool(host='kool.lv', port=443): Max retries exceeded with url: /degviela/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='kool.lv', port=443) at 0x77801e6530e0>, 'Connection to kool.lv timed out. (connect timeout=20)'))"
     }
   ]
 }
